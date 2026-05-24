@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrimeTask — Smart Academic Prioritizer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 1 · LANDING / SPLASH
+  ════════════════════════════════════════════ -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="landing-content">
+      <div class="logo-wrap">
+        <img src="assets/primetask_logo.png" alt="PrimeTask Logo" class="landing-logo" />
+      </div>
+      <h1 class="brand-name">PrimeTask</h1>
+      <p class="brand-tagline">Smart academic task prioritization.<br>Stop cramming. Start thriving.</p>
+      <div class="landing-pills">
+        <span class="pill">⚡ Auto-Ranked Tasks</span>
+        <span class="pill">⏱ Time Estimation</span>
+        <span class="pill">📊 Visual Dashboard</span>
+      </div>
+      <button class="btn-primary btn-large" onclick="goTo('screen-login')">Get Started</button>
+      <p class="landing-sub">Already have an account? <a href="#" onclick="goTo('screen-login')">Sign In</a></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 2 · LOGIN / REGISTER
+  ════════════════════════════════════════════ -->
+  <div class="screen" id="screen-login">
+    <div class="landing-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-logo-row">
+        <img src="assets/primetask_logo.png" alt="PrimeTask" class="auth-logo" />
+        <span class="auth-brand">PrimeTask</span>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-signin" onclick="switchTab('signin')">Sign In</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <div class="auth-form" id="form-signin">
+        <h2 class="auth-title">Welcome back</h2>
+        <p class="auth-subtitle">Continue managing your academic priorities</p>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@cit.edu" class="input-field" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" class="input-field" />
+        </div>
+        <button class="btn-primary btn-full" onclick="goTo('screen-dashboard')">Sign In</button>
+        <p class="auth-note">Forgot password? <a href="#">Reset</a></p>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div class="auth-form hidden" id="form-signup">
+        <h2 class="auth-title">Create your account</h2>
+        <p class="auth-subtitle">Join PrimeTask and take control of your studies</p>
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="e.g. Kishanta Siton" class="input-field" />
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@cit.edu" class="input-field" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" placeholder="Create a password" class="input-field" />
+        </div>
+        <button class="btn-primary btn-full" onclick="goTo('screen-dashboard')">Create Account</button>
+      </div>
+
+      <button class="btn-back" onclick="goTo('screen-landing')">← Back</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 3 · DASHBOARD (HOME)
+  ════════════════════════════════════════════ -->
+  <div class="screen" id="screen-dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/primetask_logo.png" alt="PrimeTask" class="sidebar-logo-img" />
+        <span>PrimeTask</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="goTo('screen-dashboard'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-tasks'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          My Tasks
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-addtask'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Add Task
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-focus'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Focus Mode
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-profile'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="goTo('screen-landing')">← Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="top-bar">
+        <div>
+          <h2 class="page-title">Dashboard</h2>
+          <p class="page-sub">Sunday, May 24, 2026 &nbsp;·&nbsp; Good morning, Kishanta 👋</p>
+        </div>
+        <button class="btn-primary btn-sm" onclick="goTo('screen-addtask')">+ Add Task</button>
+      </header>
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(122,66,109,0.2);">📋</div>
+          <div>
+            <div class="stat-num">8</div>
+            <div class="stat-label">Total Tasks</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(220,60,60,0.15);">🔥</div>
+          <div>
+            <div class="stat-num">3</div>
+            <div class="stat-label">Due Today</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(60,200,120,0.15);">✅</div>
+          <div>
+            <div class="stat-num">5</div>
+            <div class="stat-label">Completed</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(255,200,60,0.15);">⏳</div>
+          <div>
+            <div class="stat-num">14h</div>
+            <div class="stat-label">Est. Workload</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Priority Alert Banner -->
+      <div class="alert-banner">
+        <span class="alert-icon">⚡</span>
+        <div>
+          <strong>PrimeTask recommends starting now:</strong> "Mobile App Development Final" — due in 18h, estimated 5 hrs to complete.
+        </div>
+        <button class="btn-ghost-sm" onclick="goTo('screen-focus')">Focus →</button>
+      </div>
+
+      <!-- Two column: Priority Tasks + Progress -->
+      <div class="dashboard-grid">
+        <!-- Priority Task List -->
+        <section class="card">
+          <div class="card-header">
+            <h3>Priority Queue</h3>
+            <span class="badge-tag">Auto-ranked</span>
+          </div>
+          <ul class="task-list">
+            <li class="task-item task-critical" onclick="goTo('screen-tasks')">
+              <div class="task-rank">1</div>
+              <div class="task-info">
+                <span class="task-name">Mobile App Development Final</span>
+                <span class="task-meta">MAD301 · Due: Today 11:59 PM · 5h est.</span>
+              </div>
+              <span class="task-badge badge-critical">Critical</span>
+            </li>
+            <li class="task-item task-high" onclick="goTo('screen-tasks')">
+              <div class="task-rank">2</div>
+              <div class="task-info">
+                <span class="task-name">HCI Prototype Submission</span>
+                <span class="task-meta">CSIT238 · Due: Tomorrow · 3h est.</span>
+              </div>
+              <span class="task-badge badge-high">High</span>
+            </li>
+            <li class="task-item task-medium" onclick="goTo('screen-tasks')">
+              <div class="task-rank">3</div>
+              <div class="task-info">
+                <span class="task-name">Algorithm Analysis Report</span>
+                <span class="task-meta">CS401 · Due: May 27 · 2h est.</span>
+              </div>
+              <span class="task-badge badge-medium">Medium</span>
+            </li>
+            <li class="task-item task-low" onclick="goTo('screen-tasks')">
+              <div class="task-rank">4</div>
+              <div class="task-info">
+                <span class="task-name">Ethics Reflection Paper</span>
+                <span class="task-meta">GE201 · Due: May 30 · 1h est.</span>
+              </div>
+              <span class="task-badge badge-low">Low</span>
+            </li>
+          </ul>
+          <button class="btn-link" onclick="goTo('screen-tasks')">View all tasks →</button>
+        </section>
+
+        <!-- Urgency–Importance Matrix -->
+        <section class="card">
+          <div class="card-header">
+            <h3>Urgency × Importance</h3>
+            <span class="badge-tag">Eisenhower Matrix</span>
+          </div>
+          <div class="matrix-grid">
+            <div class="matrix-cell m-do-first">
+              <div class="matrix-label">DO FIRST</div>
+              <div class="matrix-dot dot-red">MAD Final</div>
+              <div class="matrix-dot dot-red">HCI Proto</div>
+            </div>
+            <div class="matrix-cell m-schedule">
+              <div class="matrix-label">SCHEDULE</div>
+              <div class="matrix-dot dot-yellow">Algo Report</div>
+            </div>
+            <div class="matrix-cell m-delegate">
+              <div class="matrix-label">DELEGATE</div>
+              <div class="matrix-dot dot-purple">Group Study</div>
+            </div>
+            <div class="matrix-cell m-eliminate">
+              <div class="matrix-label">ELIMINATE</div>
+              <div class="matrix-dot dot-grey">Browse Feed</div>
+            </div>
+          </div>
+          <div class="matrix-axis">
+            <span>← Less Urgent</span><span>More Urgent →</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Weekly Workload Bar -->
+      <section class="card card-full">
+        <div class="card-header">
+          <h3>Weekly Workload Overview</h3>
+          <span class="badge-tag">Est. Hours</span>
+        </div>
+        <div class="bar-chart">
+          <div class="bar-group">
+            <div class="bar" style="height:30%"><span class="bar-val">1h</span></div>
+            <div class="bar-label">Mon</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar" style="height:60%"><span class="bar-val">3h</span></div>
+            <div class="bar-label">Tue</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar" style="height:80%"><span class="bar-val">5h</span></div>
+            <div class="bar-label">Wed</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar bar-today" style="height:100%"><span class="bar-val">8h</span></div>
+            <div class="bar-label">Thu ←</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar" style="height:50%"><span class="bar-val">3h</span></div>
+            <div class="bar-label">Fri</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar" style="height:20%"><span class="bar-val">1h</span></div>
+            <div class="bar-label">Sat</div>
+          </div>
+          <div class="bar-group">
+            <div class="bar" style="height:10%"><span class="bar-val">0.5h</span></div>
+            <div class="bar-label">Sun</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 4 · MY TASKS
+  ════════════════════════════════════════════ -->
+  <div class="screen" id="screen-tasks">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/primetask_logo.png" alt="PrimeTask" class="sidebar-logo-img" />
+        <span>PrimeTask</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" onclick="goTo('screen-dashboard'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item active" onclick="goTo('screen-tasks'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          My Tasks
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-addtask'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Add Task
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-focus'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Focus Mode
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-profile'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="goTo('screen-landing')">← Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div>
+          <h2 class="page-title">My Tasks</h2>
+          <p class="page-sub">8 tasks · 3 critical · Sorted by priority score</p>
+        </div>
+        <button class="btn-primary btn-sm" onclick="goTo('screen-addtask')">+ Add Task</button>
+      </header>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active">All (8)</button>
+        <button class="filter-btn">Critical (2)</button>
+        <button class="filter-btn">High (2)</button>
+        <button class="filter-btn">Medium (2)</button>
+        <button class="filter-btn">Low (2)</button>
+        <button class="filter-btn">✅ Done (5)</button>
+      </div>
+
+      <!-- Full Task Cards -->
+      <div class="task-cards-grid">
+
+        <div class="task-card tc-critical">
+          <div class="tc-header">
+            <div class="tc-rank-badge">🔥 #1</div>
+            <span class="task-badge badge-critical">Critical</span>
+          </div>
+          <h4 class="tc-title">Mobile App Development Final</h4>
+          <p class="tc-subject">MAD301 — Major Subject</p>
+          <div class="tc-meta-row">
+            <span>📅 Due: Today, 11:59 PM</span>
+            <span>⏱ 5h estimated</span>
+          </div>
+          <div class="tc-progress-wrap">
+            <div class="tc-progress-label">
+              <span>Progress</span><span>30%</span>
+            </div>
+            <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:30%"></div></div>
+          </div>
+          <div class="tc-time-warning">⚠️ Start NOW — only 18h left for a 5h task!</div>
+          <div class="tc-actions">
+            <button class="btn-ghost-sm" onclick="goTo('screen-focus')">⚡ Focus</button>
+            <button class="btn-ghost-sm">✏️ Edit</button>
+            <button class="btn-ghost-sm btn-done">✅ Done</button>
+          </div>
+        </div>
+
+        <div class="task-card tc-high">
+          <div class="tc-header">
+            <div class="tc-rank-badge">⚡ #2</div>
+            <span class="task-badge badge-high">High</span>
+          </div>
+          <h4 class="tc-title">HCI Prototype Submission</h4>
+          <p class="tc-subject">CSIT238 — Major Subject</p>
+          <div class="tc-meta-row">
+            <span>📅 Due: Tomorrow, 11:59 PM</span>
+            <span>⏱ 3h estimated</span>
+          </div>
+          <div class="tc-progress-wrap">
+            <div class="tc-progress-label">
+              <span>Progress</span><span>65%</span>
+            </div>
+            <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:65%"></div></div>
+          </div>
+          <div class="tc-actions">
+            <button class="btn-ghost-sm" onclick="goTo('screen-focus')">⚡ Focus</button>
+            <button class="btn-ghost-sm">✏️ Edit</button>
+            <button class="btn-ghost-sm btn-done">✅ Done</button>
+          </div>
+        </div>
+
+        <div class="task-card tc-medium">
+          <div class="tc-header">
+            <div class="tc-rank-badge">📋 #3</div>
+            <span class="task-badge badge-medium">Medium</span>
+          </div>
+          <h4 class="tc-title">Algorithm Analysis Report</h4>
+          <p class="tc-subject">CS401 — Major Subject</p>
+          <div class="tc-meta-row">
+            <span>📅 Due: May 27</span>
+            <span>⏱ 2h estimated</span>
+          </div>
+          <div class="tc-progress-wrap">
+            <div class="tc-progress-label">
+              <span>Progress</span><span>10%</span>
+            </div>
+            <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:10%"></div></div>
+          </div>
+          <div class="tc-actions">
+            <button class="btn-ghost-sm" onclick="goTo('screen-focus')">⚡ Focus</button>
+            <button class="btn-ghost-sm">✏️ Edit</button>
+            <button class="btn-ghost-sm btn-done">✅ Done</button>
+          </div>
+        </div>
+
+        <div class="task-card tc-low">
+          <div class="tc-header">
+            <div class="tc-rank-badge">📌 #4</div>
+            <span class="task-badge badge-low">Low</span>
+          </div>
+          <h4 class="tc-title">Ethics Reflection Paper</h4>
+          <p class="tc-subject">GE201 — Minor Subject</p>
+          <div class="tc-meta-row">
+            <span>📅 Due: May 30</span>
+            <span>⏱ 1h estimated</span>
+          </div>
+          <div class="tc-progress-wrap">
+            <div class="tc-progress-label">
+              <span>Progress</span><span>0%</span>
+            </div>
+            <div class="tc-progress-bar"><div class="tc-progress-fill" style="width:0%"></div></div>
+          </div>
+          <div class="tc-actions">
+            <button class="btn-ghost-sm" onclick="goTo('screen-focus')">⚡ Focus</button>
+            <button class="btn-ghost-sm">✏️ Edit</button>
+            <button class="btn-ghost-sm btn-done">✅ Done</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 5 · ADD TASK
+  ════════════════════════════════════════════ -->
+  <div class="screen" id="screen-addtask">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/primetask_logo.png" alt="PrimeTask" class="sidebar-logo-img" />
+        <span>PrimeTask</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" onclick="goTo('screen-dashboard'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-tasks'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          My Tasks
+        </a>
+        <a href="#" class="nav-item active" onclick="goTo('screen-addtask'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Add Task
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-focus'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Focus Mode
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-profile'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="goTo('screen-landing')">← Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div>
+          <h2 class="page-title">Add New Task</h2>
+          <p class="page-sub">PrimeTask will auto-rank this based on your inputs</p>
+        </div>
+      </header>
+
+      <div class="form-container">
+        <div class="form-card">
+          <h3 class="form-section-title">📝 Task Details</h3>
+
+          <div class="form-grid">
+            <div class="input-group full-width">
+              <label>Task Title <span class="req">*</span></label>
+              <input type="text" class="input-field" placeholder="e.g. Final Project for CSIT238" id="task-title-input" oninput="updatePreview()" />
+            </div>
+
+            <div class="input-group">
+              <label>Subject / Course <span class="req">*</span></label>
+              <input type="text" class="input-field" placeholder="e.g. CSIT238" />
+            </div>
+
+            <div class="input-group">
+              <label>Subject Type</label>
+              <select class="input-field">
+                <option>Major Subject</option>
+                <option>Minor Subject</option>
+                <option>Elective</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label>Due Date <span class="req">*</span></label>
+              <input type="datetime-local" class="input-field" />
+            </div>
+
+            <div class="input-group">
+              <label>Estimated Hours <span class="req">*</span></label>
+              <input type="number" class="input-field" placeholder="e.g. 3" min="0.5" step="0.5" id="est-hours-input" oninput="updatePreview()" />
+            </div>
+          </div>
+
+          <h3 class="form-section-title" style="margin-top:2rem;">🎯 Priority Inputs</h3>
+          <p class="form-section-sub">PrimeTask uses these to auto-rank your tasks.</p>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Urgency (1–5)</label>
+              <div class="slider-row">
+                <input type="range" min="1" max="5" value="3" class="slider" id="urgency-slider" oninput="updateSliderVal('urgency-val', this.value); updatePreview()" />
+                <span class="slider-val" id="urgency-val">3</span>
+              </div>
+              <div class="slider-desc">1 = Not urgent &nbsp;·&nbsp; 5 = Due very soon</div>
+            </div>
+
+            <div class="input-group">
+              <label>Importance (1–5)</label>
+              <div class="slider-row">
+                <input type="range" min="1" max="5" value="3" class="slider" id="importance-slider" oninput="updateSliderVal('importance-val', this.value); updatePreview()" />
+                <span class="slider-val" id="importance-val">3</span>
+              </div>
+              <div class="slider-desc">1 = Low grade weight &nbsp;·&nbsp; 5 = Major exam/project</div>
+            </div>
+
+            <div class="input-group">
+              <label>Personal Difficulty (1–5)</label>
+              <div class="slider-row">
+                <input type="range" min="1" max="5" value="3" class="slider" id="difficulty-slider" oninput="updateSliderVal('difficulty-val', this.value); updatePreview()" />
+                <span class="slider-val" id="difficulty-val">3</span>
+              </div>
+              <div class="slider-desc">1 = Easy for me &nbsp;·&nbsp; 5 = Very hard for me</div>
+            </div>
+
+            <div class="input-group">
+              <label>Grade Weight (%)</label>
+              <input type="number" class="input-field" placeholder="e.g. 30" min="0" max="100" />
+            </div>
+          </div>
+
+          <!-- Priority Preview -->
+          <div class="priority-preview" id="priority-preview">
+            <div class="pp-label">⚡ Estimated Priority Score</div>
+            <div class="pp-score" id="pp-score">30 / 50</div>
+            <div class="pp-rank" id="pp-rank">HIGH PRIORITY — Schedule soon</div>
+            <div class="pp-hint">PrimeTask has added a 30-min buffer to your estimate.</div>
+          </div>
+
+          <div class="input-group" style="margin-top:1.5rem;">
+            <label>Notes (optional)</label>
+            <textarea class="input-field textarea-field" placeholder="Any extra context, subtasks, or reminders..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-outline" onclick="goTo('screen-tasks')">Cancel</button>
+            <button class="btn-primary" onclick="submitTask()">Add to PrimeTask ✓</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 6 · FOCUS MODE
+  ════════════════════════════════════════════ -->
+  <div class="screen" id="screen-focus">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/primetask_logo.png" alt="PrimeTask" class="sidebar-logo-img" />
+        <span>PrimeTask</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" onclick="goTo('screen-dashboard'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-tasks'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          My Tasks
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-addtask'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Add Task
+        </a>
+        <a href="#" class="nav-item active" onclick="goTo('screen-focus'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Focus Mode
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-profile'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="goTo('screen-landing')">← Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content focus-main">
+      <header class="top-bar">
+        <div>
+          <h2 class="page-title">Focus Mode</h2>
+          <p class="page-sub">One task at a time. You've got this.</p>
+        </div>
+        <button class="btn-outline btn-sm" onclick="goTo('screen-tasks')">Exit Focus</button>
+      </header>
+
+      <div class="focus-center">
+        <div class="focus-card">
+          <div class="focus-badge">🔥 PRIORITY #1</div>
+          <h2 class="focus-task-title">Mobile App Development Final</h2>
+          <p class="focus-task-sub">MAD301 · Major Subject · Due in 18 hours</p>
+
+          <!-- Pomodoro Timer -->
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" viewBox="0 0 160 160">
+              <circle class="ring-bg" cx="80" cy="80" r="68" />
+              <circle class="ring-fill" cx="80" cy="80" r="68" id="ring-progress" />
+            </svg>
+            <div class="timer-display">
+              <div class="timer-time" id="timer-display">25:00</div>
+              <div class="timer-label" id="timer-label">FOCUS</div>
+            </div>
+          </div>
+
+          <div class="focus-controls">
+            <button class="btn-outline btn-sm" id="btn-reset" onclick="resetTimer()">↺ Reset</button>
+            <button class="btn-primary btn-lg" id="btn-start" onclick="toggleTimer()">▶ Start</button>
+            <button class="btn-outline btn-sm" onclick="skipTimer()">Skip ›</button>
+          </div>
+
+          <div class="session-info">
+            <span class="session-dot dot-active"></span> Session 1 of 4 &nbsp;·&nbsp; 25 min work / 5 min break
+          </div>
+
+          <!-- Subtask Checklist -->
+          <div class="subtask-list">
+            <div class="subtask-header">Subtasks</div>
+            <label class="subtask-item">
+              <input type="checkbox" /> Set up project structure
+            </label>
+            <label class="subtask-item">
+              <input type="checkbox" checked /> Design UI wireframes
+            </label>
+            <label class="subtask-item">
+              <input type="checkbox" /> Build login screen
+            </label>
+            <label class="subtask-item">
+              <input type="checkbox" /> Implement database
+            </label>
+            <label class="subtask-item">
+              <input type="checkbox" /> Final testing & debugging
+            </label>
+          </div>
+
+          <div class="focus-footer-btns">
+            <button class="btn-ghost-sm" onclick="goTo('screen-tasks')">← Back to Tasks</button>
+            <button class="btn-primary btn-sm" onclick="markDone()">✅ Mark as Done</button>
+          </div>
+        </div>
+
+        <!-- Next Up Card -->
+        <div class="next-up-card">
+          <div class="nu-label">Next Up</div>
+          <div class="nu-task">HCI Prototype Submission</div>
+          <div class="nu-meta">CSIT238 · 3h est. · Due tomorrow</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCREEN 7 · PROFILE
+  ════════════════════════════════════════════ -->
+  <div class="screen" id="screen-profile">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="assets/primetask_logo.png" alt="PrimeTask" class="sidebar-logo-img" />
+        <span>PrimeTask</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item" onclick="goTo('screen-dashboard'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-tasks'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          My Tasks
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-addtask'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Add Task
+        </a>
+        <a href="#" class="nav-item" onclick="goTo('screen-focus'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Focus Mode
+        </a>
+        <a href="#" class="nav-item active" onclick="goTo('screen-profile'); return false;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="goTo('screen-landing')">← Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-bar">
+        <div>
+          <h2 class="page-title">Profile & Settings</h2>
+          <p class="page-sub">Manage your account and preferences</p>
+        </div>
+      </header>
+
+      <div class="profile-layout">
+        <!-- Profile Card -->
+        <div class="profile-card">
+          <div class="profile-avatar">KS</div>
+          <h3 class="profile-name">Kishanta Liz Siton</h3>
+          <p class="profile-email">kishanta.siton@cit.edu</p>
+          <p class="profile-role">BS Computer Science · 3rd Year · CIT-U</p>
+          <div class="profile-stats">
+            <div class="ps-item">
+              <div class="ps-num">42</div>
+              <div class="ps-label">Tasks Done</div>
+            </div>
+            <div class="ps-item">
+              <div class="ps-num">87%</div>
+              <div class="ps-label">On-Time Rate</div>
+            </div>
+            <div class="ps-item">
+              <div class="ps-num">28h</div>
+              <div class="ps-label">Focus Time</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings -->
+        <div class="settings-panel">
+          <div class="settings-section">
+            <h4 class="settings-title">⚙️ Account Settings</h4>
+            <div class="input-group">
+              <label>Display Name</label>
+              <input type="text" class="input-field" value="Kishanta Liz Siton" />
+            </div>
+            <div class="input-group">
+              <label>Email</label>
+              <input type="email" class="input-field" value="kishanta.siton@cit.edu" />
+            </div>
+            <div class="input-group">
+              <label>Course / Year</label>
+              <input type="text" class="input-field" value="BSCS - 3rd Year" />
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4 class="settings-title">🔔 Notification Preferences</h4>
+            <div class="toggle-row">
+              <span>Work-Start Alerts</span>
+              <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <span>Daily Priority Digest</span>
+              <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <span>Deadline Reminders</span>
+              <label class="toggle"><input type="checkbox" checked /><span class="toggle-slider"></span></label>
+            </div>
+            <div class="toggle-row">
+              <span>Smart Time Buffer Suggestions</span>
+              <label class="toggle"><input type="checkbox" /><span class="toggle-slider"></span></label>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h4 class="settings-title">🧠 AI Personalization</h4>
+            <p class="settings-desc">PrimeTask adapts to your skill profile. Rate your comfort level per task type:</p>
+            <div class="skill-sliders">
+              <div class="skill-row">
+                <span class="skill-label">Coding / Programming</span>
+                <input type="range" min="1" max="5" value="4" class="slider skill-slider" />
+                <span class="skill-val">4/5</span>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Reports / Essays</span>
+                <input type="range" min="1" max="5" value="2" class="slider skill-slider" />
+                <span class="skill-val">2/5</span>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Research / Analysis</span>
+                <input type="range" min="1" max="5" value="3" class="slider skill-slider" />
+                <span class="skill-val">3/5</span>
+              </div>
+              <div class="skill-row">
+                <span class="skill-label">Design / UI Work</span>
+                <input type="range" min="1" max="5" value="4" class="slider skill-slider" />
+                <span class="skill-val">4/5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-outline">Discard Changes</button>
+            <button class="btn-primary">Save Changes ✓</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Task added to PrimeTask! ✓</div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
